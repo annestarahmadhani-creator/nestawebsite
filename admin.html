@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - SMKS PGRI 2 GENENG</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background-color: #f4f6f9; color: #333; }
+        header { background-color: #fff; border-bottom: 1px solid #ddd; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .logo-area { display: flex; align-items: center; gap: 10px; font-weight: bold; color: #0056b3; font-size: 18px; }
+        .header-right { display: flex; gap: 15px; align-items: center; }
+        .header-right a { text-decoration: none; color: #0056b3; font-size: 14px; }
+        .logout-btn { background-color: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+        .logout-btn:hover { background-color: #c82333; }
+        
+        .container { max-width: 1000px; margin: 30px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { font-size: 24px; margin-bottom: 8px; }
+        p.subtitle { color: #666; font-size: 14px; margin-bottom: 20px; }
+        
+        .tabs { display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+        .tab-btn { padding: 8px 20px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; font-size: 14px; }
+        .tab-btn.active { background: #e9ecef; font-weight: bold; border-color: #ccc; }
+
+        h2 { font-size: 18px; margin-bottom: 15px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 13px; color: #555; margin-bottom: 5px; }
+        select, input[type="text"], textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+        textarea { resize: vertical; height: 100px; }
+
+        .btn-group { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+        .btn { padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; color: white; }
+        .btn-primary { background-color: #007bff; }
+        .btn-primary:hover { background-color: #0056b3; }
+        .btn-success { background-color: #28a745; }
+        .btn-success:hover { background-color: #218838; }
+        .btn-danger { background-color: #dc3545; }
+        .btn-danger:hover { background-color: #c82333; }
+        .btn-secondary { background-color: #6c757d; color: white; }
+        .btn-secondary:hover { background-color: #5a6268; }
+        
+        .section-content { display: none; }
+        .section-content.active { display: block; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <span>🎓 SMK PGRI 2 GENENG (PANEL ADMIN)</span>
+        </div>
+        <div class="header-right">
+            <a href="teknik.html" target="_blank">Lihat Website</a>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Kelola Konten Website</h1>
+        <p class="subtitle">Pilih menu tab di bawah untuk memperbarui profil, katalog, jurusan, shopee, atau jadwal storing.</p>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="pindahTab('profil')">Profil</button>
+            <button class="tab-btn" onclick="pindahTab('katalog')">Katalog</button>
+            <button class="tab-btn" onclick="pindahTab('jurusan')">Jurusan</button>
+            <button class="tab-btn" onclick="pindahTab('shopee')">Shopee Grida</button>
+            <button class="tab-btn" onclick="pindahTab('storing')">Jadwal Storing</button>
+        </div>
+
+        <!-- 1. Bagian Profil -->
+        <div id="profil-section" class="section-content active">
+            <h2>Kelola Profil</h2>
+            <div class="form-group">
+                <label>Pilih Bagian Profil yang Ingin Diedit</label>
+                <select id="selectProfil" onchange="pilihData('profil')"></select>
+            </div>
+            <div class="form-group">
+                <label>Judul / Bagian Profil</label>
+                <input type="text" id="namaProfil" placeholder="Masukkan judul profil...">
+            </div>
+            <div class="form-group">
+                <label>Isi / Keterangan Profil</label>
+                <textarea id="deskripsiProfil" placeholder="Masukkan isi profil..."></textarea>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="simpanData('profil')">Simpan Profil</button>
+                <button class="btn btn-success" onclick="tambahData('profil')">+ Tambah Profil</button>
+                <button class="btn btn-danger" onclick="hapusData('profil')">Hapus Profil</button>
+                <button class="btn btn-secondary" onclick="resetBawaan('profil')">Kembalikan Bawaan</button>
+            </div>
+        </div>
+
+        <!-- 2. Bagian Katalog -->
+        <div id="katalog-section" class="section-content">
+            <h2>Kelola Katalog</h2>
+            <div class="form-group">
+                <label>Pilih Katalog yang Ingin Diedit</label>
+                <select id="selectKatalog" onchange="pilihData('katalog')"></select>
+            </div>
+            <div class="form-group">
+                <label>Nama Katalog / Produk</label>
+                <input type="text" id="namaKatalog" placeholder="Masukkan nama katalog...">
+            </div>
+            <div class="form-group">
+                <label>URL / Link Gambar Katalog</label>
+                <input type="text" id="gambarKatalog" placeholder="Masukkan URL gambar...">
+            </div>
+            <div class="form-group">
+                <label>Keterangan Katalog</label>
+                <textarea id="deskripsiKatalog" placeholder="Masukkan keterangan katalog..."></textarea>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="simpanData('katalog')">Simpan Katalog</button>
+                <button class="btn btn-success" onclick="tambahData('katalog')">+ Tambah Katalog</button>
+                <button class="btn btn-danger" onclick="hapusData('katalog')">Hapus Katalog</button>
+                <button class="btn btn-secondary" onclick="resetBawaan('katalog')">Kembalikan Bawaan</button>
+            </div>
+        </div>
+
+        <!-- 3. Bagian Jurusan -->
+        <div id="jurusan-section" class="section-content">
+            <h2>Kelola Jurusan</h2>
+            <div class="form-group">
+                <label>Pilih Kartu Jurusan yang Ingin Diedit</label>
+                <select id="selectJurusan" onchange="pilihData('jurusan')"></select>
+            </div>
+            <div class="form-group">
+                <label>Nama Program Keahlian</label>
+                <input type="text" id="namaJurusan" placeholder="Masukkan nama jurusan...">
+            </div>
+            <div class="form-group">
+                <label>URL / Link Gambar Jurusan</label>
+                <input type="text" id="gambarJurusan" placeholder="Masukkan URL gambar...">
+            </div>
+            <div class="form-group">
+                <label>Deskripsi Jurusan</label>
+                <textarea id="deskripsiJurusan" placeholder="Masukkan deskripsi jurusan..."></textarea>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="simpanData('jurusan')">Simpan Jurusan</button>
+                <button class="btn btn-success" onclick="tambahData('jurusan')">+ Tambah Jurusan</button>
+                <button class="btn btn-danger" onclick="hapusData('jurusan')">Hapus Jurusan</button>
+                <button class="btn btn-secondary" onclick="resetBawaan('jurusan')">Kembalikan Bawaan</button>
+            </div>
+        </div>
+
+        <!-- 4. Bagian Shopee Grida -->
+        <div id="shopee-section" class="section-content">
+            <h2>Kelola Shopee Grida</h2>
+            <div class="form-group">
+                <label>Pilih Produk Shopee yang Ingin Diedit</label>
+                <select id="selectShopee" onchange="pilihData('shopee')"></select>
+            </div>
+            <div class="form-group">
+                <label>Nama Produk</label>
+                <input type="text" id="namaShopee" placeholder="Masukkan nama produk...">
+            </div>
+            <div class="form-group">
+                <label>URL / Link Gambar Produk Shopee</label>
+                <input type="text" id="gambarShopee" placeholder="Masukkan URL gambar...">
+            </div>
+            <div class="form-group">
+                <label>Deskripsi / Harga Produk</label>
+                <textarea id="deskripsiShopee" placeholder="Masukkan deskripsi produk..."></textarea>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="simpanData('shopee')">Simpan Produk</button>
+                <button class="btn btn-success" onclick="tambahData('shopee')">+ Tambah Produk</button>
+                <button class="btn btn-danger" onclick="hapusData('shopee')">Hapus Produk</button>
+                <button class="btn btn-secondary" onclick="resetBawaan('shopee')">Kembalikan Bawaan</button>
+            </div>
+        </div>
+
+        <!-- 5. Bagian Jadwal Storing -->
+        <div id="storing-section" class="section-content">
+            <h2>Kelola Jadwal Storing</h2>
+            <div class="form-group">
+                <label>Pilih Jadwal Storing yang Ingin Diedit</label>
+                <select id="selectStoring" onchange="pilihData('storing')"></select>
+            </div>
+            <div class="form-group">
+                <label>Keterangan Waktu / Kegiatan</label>
+                <input type="text" id="namaStoring" placeholder="Masukkan jadwal kegiatan...">
+            </div>
+            <div class="form-group">
+                <label>Deskripsi Jadwal</label>
+                <textarea id="deskripsiStoring" placeholder="Masukkan detail jadwal..."></textarea>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="simpanData('storing')">Simpan Jadwal</button>
+                <button class="btn btn-success" onclick="tambahData('storing')">+ Tambah Jadwal</button>
+                <button class="btn btn-danger" onclick="hapusData('storing')">Hapus Jadwal</button>
+                <button class="btn btn-secondary" onclick="resetBawaan('storing')">Kembalikan Bawaan</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const FALLBACK_IMG = "https://via.placeholder.com/600x400?text=Gambar+Produk";
+
+        const DEFAULT_DATA = {
+            profil: [
+                { nama: "Sejarah Singkat", deskripsi: "SMKS PGRI 2 Geneng berdiri sebagai sekolah kejuruan terkemuka di Ngawi." },
+                { nama: "Visi & Misi", deskripsi: "Mencetak lulusan yang kompeten, berkarakter, dan siap kerja." }
+            ],
+            katalog: [
+                { id: "1", nama: "Katalog Produk 1", deskripsi: "Hasil karya praktikum siswa kejuruan.", gambar: FALLBACK_IMG }
+            ],
+            jurusan: [
+                { id: "1", nama: "Teknik Alat Berat", deskripsi: "Sekolah Binaan PT United Tractors: Merupakan satu-satunya sekolah binaan PT United Tractors di wilayah tersebut yang berfokus pada bidang Teknik Alat Berat.", gambar: "https://s3.ap-southeast-1.amazonaws.com/maukuliah/major/1702537896-7lVjNQ2jX4.jpg" },
+                { id: "2", nama: "Teknik Pemesinan", deskripsi: "Program keahlian yang fokus membekali siswa dengan keterampilan di bidang pengoperasian, perawatan, dan pembuatan komponen mesin.", gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvyI3hkrVfvyrbSBxvV6sm5ljGatwhFuSVpTuK4290yj1tGmh79DripkZ8&s=10" },
+                { id: "3", nama: "Teknik Komputer Jaringan", deskripsi: "Mempelajari cara merakit komputer, instalasi sistem operasi, serta membangun dan mengelola jaringan komputer.", gambar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiP5pi5QbFiiLQEFpOR1cl4reM4jyGY_oTdOZhSXPZnA&s=10" }
+            ],
+            shopee: [
+                { id: "1", nama: "Produk Grida 1", deskripsi: "Merchandise resmi sekolah - Rp 50.000", gambar: FALLBACK_IMG }
+            ],
+            storing: [
+                { nama: "Senin - Selasa", deskripsi: "Jadwal storing rutin bengkel alat berat." }
+            ]
+        };
+
+        let dbData = {};
+        const channels = {};
+
+        ['profil', 'katalog', 'jurusan', 'shopee', 'storing'].forEach(key => {
+            const storageKey = `data_${key}_sekolah`;
+            dbData[key] = JSON.parse(localStorage.getItem(storageKey)) || DEFAULT_DATA[key];
+            
+            if ("BroadcastChannel" in window) {
+                channels[key] = new BroadcastChannel(`kanal_${key}_sekolah`);
+            }
+        });
+
+        function pindahTab(namaTab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.section-content').forEach(sec => sec.classList.remove('active'));
+
+            const tabMap = { profil: 0, katalog: 1, jurusan: 2, shopee: 3, storing: 4 };
+            document.querySelectorAll('.tab-btn')[tabMap[namaTab]].classList.add('active');
+            document.getElementById(`${namaTab}-section`).classList.add('active');
+            
+            updateSelectOptions(namaTab, 0);
+        }
+
+        function updateSelectOptions(key, selectedIndex = 0) {
+            const capKey = key.charAt(0).toUpperCase() + key.slice(1);
+            const select = document.getElementById('select' + capKey);
+            if (!select) return;
+            select.innerHTML = '';
+
+            const list = dbData[key];
+            if (list.length === 0) {
+                select.innerHTML = '<option value="">-- Belum ada data --</option>';
+                document.getElementById('nama' + capKey).value = '';
+                document.getElementById('deskripsi' + capKey).value = '';
+                if(document.getElementById('gambar' + capKey)) document.getElementById('gambar' + capKey).value = '';
+                return;
+            }
+
+            list.forEach((item, index) => {
+                let option = document.createElement('option');
+                option.value = index;
+                option.text = `Item ${index + 1} - ${item.nama}`;
+                select.appendChild(option);
+            });
+
+            if (selectedIndex >= list.length) selectedIndex = list.length - 1;
+            select.value = selectedIndex;
+            tampilkanForm(key, selectedIndex);
+        }
+
+        function tampilkanForm(key, index) {
+            const capKey = key.charAt(0).toUpperCase() + key.slice(1);
+            const item = dbData[key][index];
+            if (item) {
+                document.getElementById('nama' + capKey).value = item.nama || '';
+                document.getElementById('deskripsi' + capKey).value = item.deskripsi || '';
+                const imgInput = document.getElementById('gambar' + capKey);
+                if (imgInput) {
+                    imgInput.value = item.gambar || '';
+                }
+            }
+        }
+
+        function pilihData(key) {
+            const capKey = key.charAt(0).toUpperCase() + key.slice(1);
+            const index = document.getElementById('select' + capKey).value;
+            if (index !== "") {
+                tampilkanForm(key, index);
+            }
+        }
+
+        function simpanData(key) {
+            const capKey = key.charAt(0).toUpperCase() + key.slice(1);
+            const index = document.getElementById('select' + capKey).value;
+            if (index === "") return;
+
+            const nama = document.getElementById('nama' + capKey).value.trim();
+            const deskripsi = document.getElementById('deskripsi' + capKey).value.trim();
+            const imgInput = document.getElementById('gambar' + capKey);
+
+            if (!nama) {
+                alert("Nama / Judul tidak boleh kosong!");
+                return;
+            }
+
+            dbData[key][index].nama = nama;
+            dbData[key][index].deskripsi = deskripsi;
+            if (imgInput) {
+                dbData[key][index].gambar = imgInput.value.trim() || FALLBACK_IMG;
+            }
+
+            localStorage.setItem(`data_${key}_sekolah`, JSON.stringify(dbData[key]));
+            if (channels[key]) channels[key].postMessage(dbData[key]);
+
+            updateSelectOptions(key, index);
+            alert("Perubahan berhasil disimpan dan diperbarui ke website!");
+        }
+
+        function tambahData(key) {
+            const capKey = key.charAt(0).toUpperCase() + key.slice(1);
+            const namaBaru = prompt("Masukkan Nama / Judul Baru:");
+            if (!namaBaru) return;
+
+            const deskripsiBaru = prompt("Masukkan Keterangan / Deskripsi:") || "";
+            let gambarBaru = FALLBACK_IMG;
+
+            if (key === 'katalog' || key === 'jurusan' || key === 'shopee') {
+                gambarBaru = prompt("Masukkan URL / Link Gambar:") || FALLBACK_IMG;
+            }
+            
+            let newItem = { id: String(Date.now()), nama: namaBaru, deskripsi: deskripsiBaru };
+            if (key === 'katalog' || key === 'jurusan' || key === 'shopee') {
+                newItem.gambar = gambarBaru;
+            }
+
+            dbData[key].push(newItem);
+
+            localStorage.setItem(`data_${key}_sekolah`, JSON.stringify(dbData[key]));
+            if (channels[key]) channels[key].postMessage(dbData[key]);
+
+            updateSelectOptions(key, dbData[key].length - 1);
+            alert("Data baru berhasil ditambahkan dan disiarkan ke website!");
+        }
+
+        function hapusData(key) {
+            const capKey = key.charAt(0).toUpperCase() + key.slice(1);
+            const index = document.getElementById('select' + capKey).value;
+            if (index === "") return;
+
+            if (dbData[key].length <= 1) {
+                alert("Minimal harus ada 1 data tersisa!");
+                return;
+            }
+
+            if (confirm(`Apakah Anda yakin ingin menghapus "${dbData[key][index].nama}"?`)) {
+                dbData[key].splice(index, 1);
+                localStorage.setItem(`data_${key}_sekolah`, JSON.stringify(dbData[key]));
+                if (channels[key]) channels[key].postMessage(dbData[key]);
+
+                updateSelectOptions(key, 0);
+                alert("Data berhasil dihapus dan diperbarui di website!");
+            }
+        }
+
+        function resetBawaan(key) {
+            if (confirm("Kembalikan data ke pengaturan awal?")) {
+                dbData[key] = JSON.parse(JSON.stringify(DEFAULT_DATA[key]));
+                localStorage.setItem(`data_${key}_sekolah`, JSON.stringify(dbData[key]));
+                if (channels[key]) channels[key].postMessage(dbData[key]);
+                updateSelectOptions(key, 0);
+                alert("Data berhasil direset ke bawaan!");
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("isAdminLoggedIn");
+            alert("Anda telah logout.");
+            window.location.href = "teknik.html";
+        }
+
+        window.onload = function() {
+            // Perbaikan: Inisialisasi opsi select untuk semua menu agar data langsung siap dibaca
+            ['profil', 'katalog', 'jurusan', 'shopee', 'storing'].forEach(key => {
+                updateSelectOptions(key, 0);
+            });
+        };
+    </script>
+</body>
+</html>
